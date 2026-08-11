@@ -2,14 +2,14 @@ package com.torbenjepsen.paymentinstructionservice.paymentinstruction;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import org.junit.jupiter.api.Test;
+
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Currency;
 import java.util.UUID;
-
-import org.junit.jupiter.api.Test;
 
 class PaymentInstructionServiceTest {
     @Test
@@ -34,12 +34,8 @@ class PaymentInstructionServiceTest {
         assertEquals(expectedId, instruction.id());
         assertEquals(amount, instruction.amount());
         assertEquals(currency, instruction.currency());
-        assertEquals(
-                recipientAccountId,
-                instruction.recipientAccountId());
-        assertEquals(
-                PaymentInstructionStatus.PENDING,
-                instruction.status());
+        assertEquals(recipientAccountId, instruction.recipientAccountId());
+        assertEquals(PaymentInstructionStatus.PENDING, instruction.status());
         assertEquals(now, instruction.createdAt());
     }
 }
