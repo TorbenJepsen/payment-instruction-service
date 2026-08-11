@@ -3,12 +3,12 @@ package com.torbenjepsen.paymentinstructionservice.paymentinstruction;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.junit.jupiter.api.Test;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Currency;
 import java.util.UUID;
-
-import org.junit.jupiter.api.Test;
 
 class PaymentInstructionTest {
     @Test
@@ -20,13 +20,8 @@ class PaymentInstructionTest {
         PaymentInstructionStatus status = PaymentInstructionStatus.PENDING;
         Instant createdAt = Instant.parse("2026-08-10T12:00:00Z");
 
-        PaymentInstruction instruction = new PaymentInstruction(
-                id,
-                amount,
-                currency,
-                recipientAccountId,
-                status,
-                createdAt);
+        PaymentInstruction instruction =
+                new PaymentInstruction(id, amount, currency, recipientAccountId, status, createdAt);
 
         assertEquals(id, instruction.id());
         assertEquals(amount, instruction.amount());
@@ -47,13 +42,11 @@ class PaymentInstructionTest {
         PaymentInstructionStatus status = PaymentInstructionStatus.PENDING;
         Instant createdAt = Instant.parse("2026-08-10T12:00:00Z");
 
-        assertThrows(IllegalArgumentException.class, () -> new PaymentInstruction(
-                id,
-                amount,
-                currency,
-                recipientAccountId,
-                status,
-                createdAt));
+        assertThrows(
+                IllegalArgumentException.class,
+                () ->
+                        new PaymentInstruction(
+                                id, amount, currency, recipientAccountId, status, createdAt));
     }
 
     @Test
@@ -65,12 +58,10 @@ class PaymentInstructionTest {
         PaymentInstructionStatus status = PaymentInstructionStatus.PENDING;
         Instant createdAt = Instant.parse("2026-08-10T12:00:00Z");
 
-        assertThrows(IllegalArgumentException.class, () -> new PaymentInstruction(
-                id,
-                amount,
-                currency,
-                recipientAccountId,
-                status,
-                createdAt));
+        assertThrows(
+                IllegalArgumentException.class,
+                () ->
+                        new PaymentInstruction(
+                                id, amount, currency, recipientAccountId, status, createdAt));
     }
 }

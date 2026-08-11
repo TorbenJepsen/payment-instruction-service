@@ -15,8 +15,7 @@ public record PaymentInstruction(
 
     public PaymentInstruction {
         if (amount.signum() <= 0) {
-            throw new IllegalArgumentException(
-                    "amount must be greater than zero");
+            throw new IllegalArgumentException("amount must be greater than zero");
         }
     }
 }

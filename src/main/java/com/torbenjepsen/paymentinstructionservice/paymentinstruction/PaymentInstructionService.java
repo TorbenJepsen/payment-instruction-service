@@ -1,11 +1,11 @@
 package com.torbenjepsen.paymentinstructionservice.paymentinstruction;
 
+import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Currency;
-
-import org.springframework.stereotype.Service;
 
 @Service
 public class PaymentInstructionService {
@@ -18,10 +18,13 @@ public class PaymentInstructionService {
     }
 
     public PaymentInstruction create(
-            BigDecimal amount,
-            Currency currency,
-            String recipientAccountId) {
-        return new PaymentInstruction(idGenerator.generate(), amount, currency, recipientAccountId,
-                PaymentInstructionStatus.PENDING, Instant.now(clock));
+            BigDecimal amount, Currency currency, String recipientAccountId) {
+        return new PaymentInstruction(
+                idGenerator.generate(),
+                amount,
+                currency,
+                recipientAccountId,
+                PaymentInstructionStatus.PENDING,
+                Instant.now(clock));
     }
 }
