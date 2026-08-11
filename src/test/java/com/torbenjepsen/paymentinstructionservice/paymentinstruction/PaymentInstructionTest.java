@@ -55,4 +55,22 @@ class PaymentInstructionTest {
                 status,
                 createdAt));
     }
+
+    @Test
+    void rejectsNegativeAmount() {
+        UUID id = UUID.fromString("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
+        BigDecimal amount = new BigDecimal("-0.01");
+        Currency currency = Currency.getInstance("USD");
+        String recipientAccountId = "recipient-123";
+        PaymentInstructionStatus status = PaymentInstructionStatus.PENDING;
+        Instant createdAt = Instant.parse("2026-08-10T12:00:00Z");
+
+        assertThrows(IllegalArgumentException.class, () -> new PaymentInstruction(
+                id,
+                amount,
+                currency,
+                recipientAccountId,
+                status,
+                createdAt));
+    }
 }
