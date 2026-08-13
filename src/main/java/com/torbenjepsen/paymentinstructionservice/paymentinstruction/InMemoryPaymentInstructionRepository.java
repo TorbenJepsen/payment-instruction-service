@@ -1,10 +1,13 @@
 package com.torbenjepsen.paymentinstructionservice.paymentinstruction;
 
+import org.springframework.stereotype.Repository;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
+@Repository
 public class InMemoryPaymentInstructionRepository implements PaymentInstructionRepository {
 
     private final Map<UUID, PaymentInstruction> instructions = new HashMap<>();
